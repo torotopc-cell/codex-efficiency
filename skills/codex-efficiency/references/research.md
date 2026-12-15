@@ -84,3 +84,7 @@ Informal user feedback: v3.1 and v3.2 produced only small perceived savings. No 
 - [Where the Tokens Go](https://arxiv.org/abs/2612.11850): harness decisions and tool-output handling can dominate some workloads. Results are for a separate agent and are not directly transferable to Codex.
 
 Rather than extending general prose rules, Plus now has an optional deterministic noisy-command helper, with exact raw logs, exit status, bounded explicit matching and visible omissions. It does not claim semantic completeness or change commands. Use it only when relevant, and inspect original evidence for correctness. Standalone Plus also includes the existing numeric-only session reader. Measure total task usage and latency; a smaller preview is not proof of allowance savings.
+
+## v3.4
+
+See [the ten-area research review](../../codex-efficiency-plus/research.md) for updated findings and video discovery. The new exact range reader and optional weighted token profile are in Plus. No live quota savings have been established.

@@ -13,4 +13,4 @@ Two skills designed to reduce wasted Codex work without changing model settings 
 - `$codex-efficiency` — normal replies.
 - `$codex-efficiency-plus` — concise replies, same coding and testing requirements.
 
-The recommended global instructions request Plus on every task. They are instructions, not a runtime guarantee. Avoid stacking overlapping optimizers. Keep specialist skills. Actual allowance savings are not established; informal user tests showed small improvements. Plus includes optional local log previews and numeric session diagnostics (Python 3.10+). Neither runs automatically.
+The recommended global instructions request Plus on every task. They are instructions, not a runtime guarantee. Avoid stacking overlapping optimizers. Keep specialist skills. Actual allowance savings are not established; informal user tests showed small improvements. Plus includes optional exact batched reads, log previews and local usage diagnostics (Python 3.10+). No automatic scans or benchmarks.
