@@ -18,3 +18,7 @@ Use one skill at a time, then enter your task as usual.
 Both modes avoid unnecessary context, repeated commands and redundant work while keeping your selected model, reasoning effort and required checks unchanged.
 
 Actual allowance savings have not been verified yet.
+
+## Recommended: automatic use
+
+Add the instructions from [AGENTS.md](examples/AGENTS.md) to your global `~/.codex/AGENTS.md` (Windows: `%USERPROFILE%\.codex\AGENTS.md`). Create the file if missing; append to existing instructions instead of replacing them. Start a new Codex session. Plus will be the requested default; change the skill name to prefer normal responses. Manual activation remains available.
