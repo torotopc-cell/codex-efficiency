@@ -1,0 +1,21 @@
+{
+  "interface": {
+    "displayName": "Codex Efficiency",
+    "shortDescription": "Less waste, full checks",
+    "longDescription": "Normal and explicit compact-response modes, targeted context, full verification, and local five-hour and weekly measurement. No quota manipulation or model changes.",
+    "developerName": "Codex Efficiency",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "Use Codex Efficiency to complete my coding task with minimal wasted work and full verification."
+  },
+  "name": "codex-efficiency",
+  "version": "3.0.0",
+  "description": "Two quality-first Codex workflows with normal or concise replies and optional allowance measurement.",
+  "author": {
+    "name": "Codex Efficiency"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

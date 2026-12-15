@@ -1,0 +1,9 @@
+# Real usage evaluation plan
+
+**Status: no live comparison yet.** Offline tests verify the tooling, not model behavior. Do not publish a numerical claim until actual runs support it.
+
+Compare stock Codex, Normal and Plus separately at fixed model, reasoning level, speed, client/version, available tools and repo state. Use equivalent starting snapshots and tasks; predeclare acceptance tests, quality rubric and timing endpoints; randomize order and match warm/cold cache conditions. Include all skill/context setup, failures, retries, subagents and final checks in the measurement. Run a small pilot only with an authorized usage budget before designing a sufficiently powered study. Do not spend users' allowance in the background.
+
+Task families: small change, cross-file feature, difficult bug, noisy test/build, long continuation, documentation and an end-to-end project. Record actual five-hour and weekly used percentage points and reset times, score correctness/security/maintainability/polish using identical tests and blind review when possible, and record wall time including overhead. Record failed or interrupted runs rather than selecting only successful ones. Use the same mix for all modes. Hold out repositories for independent replication. Investigate outliers and report distributions and task-family results in addition to aggregate savings. Never treat token output reduction as a quota measurement.
+
+Use `quota_eval.py` per baseline-vs-candidate comparison. The strict screen flags observed slowdowns or quality failures and requires demonstrably lower measured usage in both windows; a primary screen separately evaluates five-hour consumption. Both are exploratory. Coarse readings, stochastic results and finite samples limit inference. A failed baseline cannot establish savings for equivalent successful work. Read the protocol for exclusions and rounding bounds.
