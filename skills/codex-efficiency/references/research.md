@@ -62,3 +62,14 @@ No live Codex run is measured by this release. Research informs a conservative d
 - [RTK benchmark](https://zuwasi.github.io/rtk-token-benchmark/presentation.html) and [Dasein comparison](https://github.com/daseinlabs/code-compression-bench): outcomes depend on workload, cache and success criteria. Native output modes and recoverable exact capture are preferable to universal filtering.
 
 These studies are not trials of v3 on ChatGPT Plus. No measured or estimated percentage is advertised. The Plus response mode is specifically an opt-in style change, not a guarantee of higher throughput. The biggest potential gains come from eliminating avoidable work on expensive trajectories, but the magnitude and even the direction depend on actual tasks.
+
+## 3.2: response to early informal feedback (2026-12-15)
+
+One user reported only a small perceived improvement in normal usage; no controlled measurement or token breakdown was supplied. The old global rule forced a general skill load on every task, including tasks where the model already behaves efficiently. Replace that requirement with a short always-on policy and selective skill use. This reduces instruction overhead by construction, not necessarily metered usage. Do not add a mandatory self-audit or another agent.
+
+- [OpenAI: Rethinking skills and prompts](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) explains the cost of excessive always-loaded instructions and unnecessary reads, and recommends progressive disclosure.
+- [OpenAI: Shared usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits) describes shared allowance and separate five-hour and weekly windows; activity outside a single coding session can affect the meters.
+- [OpenAI: ChatGPT rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) distinguishes input, cached input and output accounting. Short final answers alone do not eliminate reasoning, tools or context costs.
+- [OpenAI: Reviewing usage](https://help.openai.com/en/articles/20001478-reviewing-work-and-codex-usage-and-using-personal-analytics-in-chatgpt-desktop) describes usage views and limitations of chat-level totals, where available.
+
+The optional local session report separates fresh and cached input, and reasoning from other output when the counters are valid. These are token composition, not allowance cost shares. The helper is not run by either skill automatically.

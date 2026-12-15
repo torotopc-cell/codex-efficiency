@@ -12,6 +12,23 @@ def nonnegative(value):
     return (type(value) is int and value >= 0) or (type(value) is float and math.isfinite(value) and value >= 0)
 
 
+def breakdown(totals):
+    """Split documented cumulative counters without double-counting reasoning."""
+    if not isinstance(totals, dict):
+        return None
+    result = {}
+    for total, subset, remainder in (
+        ('input_tokens', 'cached_input_tokens', 'uncached_input_tokens'),
+        ('output_tokens', 'reasoning_output_tokens', 'non_reasoning_output_tokens'),
+    ):
+        a, b = totals.get(total), totals.get(subset)
+        if nonnegative(a) and nonnegative(b) and b <= a:
+            result[subset] = b
+            result[remainder] = a - b
+            result[subset + '_share_percent'] = round(100 * (b / a), 2) if a else None
+    return result or None
+
+
 def read(path):
     first, last = {}, {}
     totals = None
@@ -42,6 +59,7 @@ def read(path):
                 first.setdefault(name, snapshot)
                 last[name] = snapshot
     return {'token_count_events':events, 'malformed_lines':malformed, 'last_cumulative_token_counters':totals,
+            'token_composition_not_cost':breakdown(totals),
             'first_observed_windows':first, 'last_observed_windows':last,
             'note':'Observations only; first snapshot may already include work, final accounting may lag, subagents may have separate logs, and schema may change.'}
 

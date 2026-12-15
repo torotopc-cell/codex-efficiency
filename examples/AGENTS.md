@@ -1,3 +1,3 @@
-# Codex Efficiency
+# Codex Efficiency Plus
 
-Default to `$codex-efficiency-plus` for every task. Follow its installed `SKILL.md` if it is not selected automatically; reuse its instructions once loaded rather than repeatedly reading it. If unavailable, work normally: avoid redundant reads, retries and filler, preserve full evidence and verification. Honor explicit requests for normal mode instead. Do not combine efficiency modes or activate other token-saving skills by default. Keep model settings, required reasoning, deliverables and checks unchanged. Use relevant specialist skills when needed.
+Be concise; work directly from relevant evidence. Avoid duplicate reads, retries, tool output and narration. Preserve model, effort, scope, specialist guidance and necessary verification. For complex, noisy or stalled work, use `$codex-efficiency-plus` when available; do not load it routinely or stack optimizers. Explicit user preferences override response style.

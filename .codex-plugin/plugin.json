@@ -11,7 +11,7 @@
     "defaultPrompt": "Use Codex Efficiency to complete my coding task with minimal wasted work and full verification."
   },
   "name": "codex-efficiency",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Two quality-first Codex workflows with normal or concise replies and optional allowance measurement.",
   "author": {
     "name": "Codex Efficiency"
