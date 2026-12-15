@@ -1,6 +1,16 @@
 # Codex Efficiency
 
-Two skills designed to reduce wasted Codex work without changing model settings or skipping necessary verification.
+Two skills designed to make your five-hour and weekly Codex limits last longer by reducing unnecessary work, without changing your model, reasoning effort or required quality checks. Especially useful for coding, game development and Blender workflows.
+
+## How it saves usage
+
+- **Coding:** avoids redundant file reads, repeated commands, unnecessary retries and duplicate debugging work.
+- **Context:** reads relevant code and log sections, batches independent operations and preserves useful cached context.
+- **3D modeling:** reuses Blender generators, modifies affected assets instead of rebuilding everything, and batches compatible headless operations.
+- **Game development:** uses local mesh diagnostics and asset dependency checks to reduce repeated inspection, exports and avoidable AI-mediated revisions.
+- **Responses:** Plus removes unnecessary narration and filler while keeping requested explanations, code and deliverables complete.
+
+Optional local Python tools preserve access to exact evidence and do not make AI requests. Neither mode lowers reasoning effort, simplifies final assets or skips necessary testing. Actual allowance savings vary by workload and have not yet been established in controlled tests; informal user tests showed small improvements.
 
 ## Installation
 
@@ -11,8 +21,6 @@ Two skills designed to reduce wasted Codex work without changing model settings 
 ## Usage
 
 - `$codex-efficiency` — normal replies.
-- `$codex-efficiency-plus` — concise replies, same coding and testing requirements.
+- `$codex-efficiency-plus` — concise replies, same coding and testing requirements, optional Blender and game development workflows.
 
-The recommended global instructions request Plus on every task. They are instructions, not a runtime guarantee. Avoid stacking overlapping optimizers. Keep specialist skills. Actual allowance savings are not established; informal user tests showed small improvements. Plus includes optional exact batched reads, log previews and local usage diagnostics (Python 3.10+). No automatic scans or benchmarks.
-
-Game development (Blender/headless, modeling, animation and debugging): Plus includes an on-demand workflow and optional read-only Blender inventory, evaluated mesh diagnostics and explicit asset dependency snapshots. No reduction in final art quality or required game checks is intended. Blender integration and allowance savings are not yet live-tested for this release.
+The recommended global instructions request Plus on every task; they are not a runtime guarantee. Use one efficiency mode at a time and keep relevant specialist skills. Optional Python 3.10+ helpers are not required for normal use. No automatic scans or benchmarks. Live Blender integration has not yet been tested for this release.
