@@ -15,4 +15,4 @@ Two skills designed to reduce wasted Codex work without changing model settings 
 
 The recommended global instructions request Plus on every task. They are instructions, not a runtime guarantee. Avoid stacking overlapping optimizers. Keep specialist skills. Actual allowance savings are not established; informal user tests showed small improvements. Plus includes optional exact batched reads, log previews and local usage diagnostics (Python 3.10+). No automatic scans or benchmarks.
 
-Game development (Blender/headless, modeling, animation and debugging): Plus includes an on-demand workflow and optional read-only Blender inventory. No reduction in final art quality or required game checks is intended. Blender integration and allowance savings are not yet live-tested for this release.
+Game development (Blender/headless, modeling, animation and debugging): Plus includes an on-demand workflow and optional read-only Blender inventory, evaluated mesh diagnostics and explicit asset dependency snapshots. No reduction in final art quality or required game checks is intended. Blender integration and allowance savings are not yet live-tested for this release.

@@ -10,6 +10,6 @@ Use one efficiency mode. Preserve model, effort, speed, scope, permissions, spec
 - Diagnose failures before retrying. Delegate only worthwhile independent work; avoid fixed swarms and duplicate context. Complete requested polish and checks; repeat checks when inputs change or reliability requires it.
 - Keep conversation concise; preserve requested detail, warnings, blockers and validation. No forced caps, model changes, proxies, automatic audits or benchmarks. If optimization adds friction, revert to normal execution.
 
-For substantial game, Blender, animation or asset-pipeline work, read `game-development.md` once when relevant: reuse generators, batch independent assets, inspect targeted evidence and preserve visual/engine verification.
+For substantial game, Blender, animation or asset-pipeline work, read `game-development.md` once when relevant: reuse generators and approved art, patch affected dependencies, batch exact mesh checks and preserve visual/engine verification.
 
 For user-requested diagnosis only, `scripts/usage_profile.py` reports numeric composition of an explicitly selected local rollout. Actual allowance: use both official meters.

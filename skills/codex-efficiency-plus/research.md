@@ -25,3 +25,12 @@ Ten research areas (not ten independently executed agents). The findings are fro
 ## Rejected for default deployment
 
 Changing models or effort, hard output limits, automatic context deletion, aggressive log filtering, unverified persistent caches, a ten-agent swarm, and extra model-based optimization passes all risk quality, speed or usage. A targeted, reversible strategy is preferable. No claim of zero regressions or a numerical allowance saving is made.
+
+## v3.6 game production research
+- [Blender Studio: Assembling the World](https://studio.blender.org/blog/dogwalk-assembling-the-world/): the Dogwalk production uses modular asset libraries and procedural Geometry Nodes. Adopt project-owned reusable construction, not automatic simplification of bespoke assets.
+- [Blender Studio asset pipeline](https://studio.blender.org/tools/addons/asset_pipeline): production hooks and asset publishing illustrate the value of separating reusable pipeline code from authored data.
+- [Blender API: dependency graph](https://docs.blender.org/api/current/bpy.types.Depsgraph.html), [Object API](https://docs.blender.org/api/current/bpy.types.Object.html), [Mesh API](https://docs.blender.org/api/current/bpy.types.Mesh.html): evaluated mesh diagnostics should release temporary meshes and distinguish evaluated from source geometry.
+- [Game development with Codex](https://developers.openai.com/blog/how-to-build-games-with-astra?site_locale=en): reproducible starting points for iteration. [Modeling Studio](https://developers.openai.com/showcase/codex-modeling-studio): example of developing tools and iterating against observed limitations. These are examples, not quota benchmarks.
+- [Unreal Derived Data Cache](https://dev.epicgames.com/documentation/unreal-engine/using-derived-data-cache-in-unreal-engine?lang=en-US), [Data Validation](https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine): use native caching and validation where appropriate rather than inventing a second cache.
+- [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide): coherent edits instead of repeated micro-patches. [Game asset pipeline course](https://www.youtube.com/watch?v=gW5ceMbaZEo): reviewed description, not full course; covers geometry, materials and production pipeline.
+No measured savings in these sources transfer directly to this skill. No live Blender or engine integration or controlled Codex trial was conducted for this release.
