@@ -6,11 +6,11 @@ Two skills designed to reduce wasted Codex work without changing model settings 
 
 1. Click **Code → Download ZIP** and extract it.
 2. Copy the desired folders from `skills/` into `~/.agents/skills/` (Windows: `%USERPROFILE%\.agents\skills`). Plus works independently.
-3. For automatic lightweight guidance, merge [AGENTS.md](AGENTS.md) into `~/.codex/AGENTS.md` (Windows: `%USERPROFILE%\.codex\AGENTS.md`). Replace the old Efficiency block, not unrelated instructions. If `AGENTS.override.md` is active, update it instead. Start a new session.
+3. For default skill loading, merge [AGENTS.md](AGENTS.md) into `~/.codex/AGENTS.md` (Windows: `%USERPROFILE%\.codex\AGENTS.md`). Replace the old Efficiency block, not unrelated instructions. If `AGENTS.override.md` is active, update it instead. Start a new session.
 
 ## Usage
 
 - `$codex-efficiency` — normal replies.
 - `$codex-efficiency-plus` — concise replies, same coding and testing requirements.
 
-The recommended global instructions apply on every task; they request the Plus skill only when useful. Avoid stacking overlapping optimizers. Keep specialist skills. Actual allowance savings are not established; one early informal test showed only a small improvement.
+The recommended global instructions request Plus on every task. They are instructions, not a runtime guarantee. Avoid stacking overlapping optimizers. Keep specialist skills. Actual allowance savings are not established; informal user tests showed small improvements. Plus includes optional local log previews and numeric session diagnostics (Python 3.10+). Neither runs automatically.

@@ -73,3 +73,14 @@ One user reported only a small perceived improvement in normal usage; no control
 - [OpenAI: Reviewing usage](https://help.openai.com/en/articles/20001478-reviewing-work-and-codex-usage-and-using-personal-analytics-in-chatgpt-desktop) describes usage views and limitations of chat-level totals, where available.
 
 The optional local session report separates fresh and cached input, and reasoning from other output when the counters are valid. These are token composition, not allowance cost shares. The helper is not run by either skill automatically.
+
+## v3.3 follow-up (2026-12-15)
+
+Informal user feedback: v3.1 and v3.2 produced only small perceived savings. No matched task measurements or raw usage counters were supplied. Do not infer the cause or advertise a percentage.
+
+- [Official reset mechanics](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex): the same usage counts against both windows; they reset independently.
+- [Official skill evaluations](https://developers.openai.com/blog/eval-skills): invocation and outcome must be tested separately. The global instructions request Plus for every task and its metadata permits implicit activation; this is not a host-level guarantee.
+- [Context Has a Price](https://arxiv.org/abs/2611.22238): changes to retained context can improve or worsen cost depending on cache accounting and subsequent actions. Avoid cache-breaking global pruning.
+- [Where the Tokens Go](https://arxiv.org/abs/2612.11850): harness decisions and tool-output handling can dominate some workloads. Results are for a separate agent and are not directly transferable to Codex.
+
+Rather than extending general prose rules, Plus now has an optional deterministic noisy-command helper, with exact raw logs, exit status, bounded explicit matching and visible omissions. It does not claim semantic completeness or change commands. Use it only when relevant, and inspect original evidence for correctness. Standalone Plus also includes the existing numeric-only session reader. Measure total task usage and latency; a smaller preview is not proof of allowance savings.

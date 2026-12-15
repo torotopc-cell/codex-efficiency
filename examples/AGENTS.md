@@ -1,3 +1,3 @@
-# Codex Efficiency Plus
+# Codex Efficiency
 
-Be concise; work directly from relevant evidence. Avoid duplicate reads, retries, tool output and narration. Preserve model, effort, scope, specialist guidance and necessary verification. For complex, noisy or stalled work, use `$codex-efficiency-plus` when available; do not load it routinely or stack optimizers. Explicit user preferences override response style.
+For every task, load and apply the installed `$codex-efficiency-plus` skill (reuse it if already present in context). Use normal mode instead if explicitly requested. Do not stack efficiency modes. If the skill is unavailable, work normally and preserve all requirements. Keep model, effort, speed, specialist skills and verification unchanged.

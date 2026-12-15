@@ -3,4 +3,4 @@ interface:
   short_description: Full coding quality with compact replies
   default_prompt: Use $codex-efficiency-plus for full-quality work with concise status and answers.
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

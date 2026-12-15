@@ -18,4 +18,4 @@ class V32(unittest.TestCase):
     def test_global_policy(self):
         p = ROOT / 'AGENTS.md'
         self.assertEqual(p.read_bytes(), (ROOT / 'examples/AGENTS.md').read_bytes())
-        self.assertIn('do not load it routinely', p.read_text())
+        self.assertIn('For every task, load and apply', p.read_text())

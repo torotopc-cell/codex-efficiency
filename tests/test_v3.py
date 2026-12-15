@@ -56,4 +56,4 @@ class V3Test(unittest.TestCase):
         self.assertEqual(manifest['version'], legacy['version'])
         for mode in ('codex-efficiency', 'codex-efficiency-plus'):
             self.assertIn('name: ' + mode + '\n', (ROOT / 'skills' / mode / 'SKILL.md').read_text())
-        self.assertIn('allow_implicit_invocation: false', (ROOT / 'skills/codex-efficiency-plus/agents/openai.yaml').read_text())
+        self.assertIn('allow_implicit_invocation: true', (ROOT / 'skills/codex-efficiency-plus/agents/openai.yaml').read_text())

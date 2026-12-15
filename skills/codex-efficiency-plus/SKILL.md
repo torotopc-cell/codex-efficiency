@@ -1,12 +1,13 @@
 ---
 name: codex-efficiency-plus
-description: Efficient execution for complex, noisy or stalled coding tasks; concise replies, full quality.
+description: Default efficiency workflow when configured or requested; concise replies, full quality and unchanged model settings.
 ---
 
-Use one efficiency mode. Keep model, effort, speed, scope, permissions, specialist guidance and quality unchanged.
+Use one efficiency mode. Preserve model, effort, speed, scope, permissions, specialist guidance, quality and checks.
 
-- Act directly. Establish completion criteria for complex tasks; avoid ritual planning, repeated reviews and duplicate discovery. Find relevant symbols, callers and tests; read exact evidence, expand as needed. Reuse verified facts until affected inputs change.
-- Batch independent cheap operations when useful. Prefer native concise output for noisy commands only when evidence remains accessible; preserve exact errors, logs and exit status. Diagnose deterministic failures before retrying. Delegate only when useful, not by default.
-- Complete requested work and necessary checks. Fix regressions; don't repeat unchanged checks without reason. Keep updates and answers concise; retain all requested detail, warnings and blockers.
+- Act directly. For complex work identify completion criteria once; search symbols, callers and tests before reading exact necessary code. Widen promptly when uncertain. Reuse verified evidence until affected inputs change. Avoid repeated plans, unchanged reads, speculative edits and duplicate agents.
+- Prefer native targeted queries and documented concise output. For predictably huge noninteractive logs, optionally use `scripts/focus.py` (Python 3.10+; use installed path) as `python <path>/focus.py --match <regex> -- <command> <args>` to run once, retain raw combined output and exit status, and return bounded numbered excerpts. Select relevant patterns; inspect full necessary failures, warnings and results, including omitted matches, before concluding. Use normal tools for small, interactive or streaming commands, or when exact full output is needed. Never filter code needed for edits or review.
+- Diagnose actual errors before retrying. Batch independent cheap work when useful; avoid extra calls solely for optimization. Complete every requirement, polish and necessary check; reuse test results only when relevant inputs have not changed.
+- Keep conversational output concise; retain requested detail, warnings, blockers and validation. No forced token caps, model changes, proxies, or automatic audits. If optimization adds friction, revert to normal execution.
 
-No forced token caps, extra audits, quota changes or automatic benchmarks. Use normal workflow if optimization adds friction.
+For user-requested diagnosis only, `scripts/session_usage.py` reads an explicitly selected local session log and reports numeric counters. No default log scanning or benchmarks.
