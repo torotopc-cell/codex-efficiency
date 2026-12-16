@@ -8,7 +8,7 @@ Two skills designed to make your five-hour and weekly Codex limits last longer b
 - **Context:** reads relevant code and log sections, batches independent operations and preserves useful cached context.
 - **3D modeling:** reuses Blender generators, modifies affected assets instead of rebuilding everything, and batches compatible headless operations.
 - **Game development:** uses local mesh diagnostics and asset dependency checks to reduce repeated inspection, exports and avoidable AI-mediated revisions.
-- **Asset transfer:** keeps generated mesh arrays and encoded geometry in files when a supported file-based or local transfer is available; verifies one representative integration route before scaling it to related assets.
+- **Asset transfer:** keeps generated mesh arrays and encoded geometry in files when a supported file-based or local transfer is available; verifies one representative integration route before scaling it to related assets. Optional exact local Luau data packaging can eliminate manual transcription of generated mesh payloads in compatible file-synced projects.
 - **Agent coordination:** avoids routine multi-agent swarms and duplicate project intake; preserves necessary independent review and specialist skills.
 - **Responses:** Plus removes unnecessary narration and filler while keeping requested explanations, code and deliverables complete.
 
@@ -27,4 +27,4 @@ Optional local Python tools preserve access to exact evidence and do not make AI
 
 The recommended global instructions request Plus on every task; they are not a runtime guarantee. Use one efficiency mode at a time and keep relevant specialist skills. Optional Python 3.10+ helpers are not required for normal use. No automatic scans or benchmarks. Live Blender/Roblox integration has not yet been tested for this release.
 
-For user-requested diagnostics, `skills/codex-efficiency-plus/scripts/trace_summary.py` reports numeric observations from explicitly selected local rollout logs without exposing their messages or paths. It is not a quota calculator. See [tools.md](skills/codex-efficiency-plus/tools.md).
+For user-requested diagnostics, `skills/codex-efficiency-plus/scripts/trace_summary.py` reports numeric tool input/output sizes, repeated call counts and usage observations from explicitly selected local rollout logs without exposing their messages or paths. It is not a quota calculator. See [tools.md](skills/codex-efficiency-plus/tools.md).

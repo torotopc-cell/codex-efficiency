@@ -10,3 +10,5 @@ Use `quota_eval.py` per baseline-vs-candidate comparison. The strict screen flag
 
 ## Game workload extension
 Compare matched asset-family creation, a targeted visual revision, rig/clip creation and an engine bug fix. Record actual five-hour and weekly consumption per accepted deliverable, Blender launches, generated scripts/revisions, tool rounds, inspected images and elapsed time. Keep identical art brief, assets, Blender/engine versions, render/export settings and review criteria; verify final art visually and imported behavior in engine. Local render time is not a quota proxy. No live result yet.
+
+For the generated-geometry case, compare the same Blender source, data and engine route on identical snapshots: baseline existing transfer versus supported deterministic local transfer. Check decoded bytes, client mesh/material/axis behavior, visual quality and saved/reopened place if applicable; include sync/compiler/import overhead. Record tool input/output bytes and observed repeated calls as diagnostics only, along with both actual meters. Never treat a lower byte count as established quota savings.

@@ -3,6 +3,7 @@
 Tool byte counts are diagnostic, not tokens or allowance attribution.
 """
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -23,6 +24,10 @@ def summarize(path):
     calls = Counter()
     outputs = Counter()
     output_bytes = Counter()
+    input_bytes = Counter()
+    input_counts = Counter()
+    seen_calls = set()
+    max_input = repeated_calls = missing_inputs = 0
     call_ids = {}
     max_output = 0
     invalid = 0
@@ -51,6 +56,25 @@ def summarize(path):
                 if name == 'spawn_agent':
                     agent_spawn_calls += 1
                 calls[category] += 1
+                # The payload is often generated code or serialized geometry, not
+                # just a short command. Count it locally; never emit contents/hashes.
+                field = next((k for k in ('arguments', 'input', 'action') if k in p), None)
+                if field is None:
+                    missing_inputs += 1
+                else:
+                    value = p[field]
+                    size = encoded_size(value)
+                    input_bytes[category] += size
+                    input_counts[category] += 1
+                    max_input = max(max_input, size)
+                    if isinstance(name, str):
+                        canonical = json.dumps([typ, name, value], ensure_ascii=True,
+                                               separators=(',', ':'), sort_keys=True)
+                        digest = hashlib.sha256(canonical.encode('ascii')).digest()
+                        if digest in seen_calls:
+                            repeated_calls += 1
+                        else:
+                            seen_calls.add(digest)
                 cid = p.get('call_id')
                 if isinstance(cid, str):
                     call_ids[cid] = category
@@ -69,10 +93,14 @@ def summarize(path):
                 if isinstance(content, list):
                     image_items += sum(isinstance(x, dict) and x.get('type') in ('input_image', 'output_image') for x in content)
     return {'observed_tool_calls': dict(calls), 'observed_spawn_agent_calls': agent_spawn_calls,
+            'observed_tool_input_payloads': dict(input_counts),
+            'tool_input_payload_utf8_bytes': dict(input_bytes),
+            'largest_tool_input_payload_bytes': max_input, 'calls_without_recognized_input': missing_inputs,
+            'identical_named_call_payloads_after_first': repeated_calls,
             'observed_tool_outputs': dict(outputs), 'tool_output_payload_utf8_bytes': dict(output_bytes),
             'largest_tool_output_payload_bytes': max_output, 'outputs_without_payload': unknown_outputs,
             'message_image_items': image_items, 'malformed_lines': invalid, 'usage': read_usage(path),
-            'note': 'Observed events only; schemas differ. Byte counts include serialized payloads, not token costs. Image items are not a complete image count. No per-tool reasoning or quota attribution.'}
+            'note': 'Observed events only; schemas differ. Byte counts include serialized payloads, not token costs. Identical calls can be necessary; they are not automatically waste. Image items are not a complete image count. No per-tool reasoning or quota attribution.'}
 
 
 def main():
