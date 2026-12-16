@@ -3,13 +3,11 @@ name: codex-efficiency-plus
 description: Default efficiency workflow for coding and game development; concise replies, full quality.
 ---
 
-Use one efficiency mode. Preserve model, effort, speed, scope, permissions, specialist guidance, quality and checks.
+Use one efficiency mode. Preserve requested model, effort, speed, scope, permissions, specialist guidance, quality and checks.
 
-- Act directly. Find relevant symbols, callers and tests; read exact evidence and widen when uncertain. Reuse verified requirements, commands and facts until affected inputs change. Batch independent reads and coherent edits; avoid duplicate discovery, unnecessary retries, speculative changes and cache-breaking rewrites.
-- Fix the actual bottleneck, not an arbitrary token count. Prefer native tools. When replacing several separate reads or huge noninteractive outputs, optionally use `scripts/read_ranges.py` or `scripts/focus.py` (see `tools.md`); retain exact evidence, errors and exit status. Never clip code needed for edits or review.
-- Diagnose failures before retrying. Delegate only worthwhile independent work; avoid fixed swarms and duplicate context. Complete requested polish and checks; repeat checks when inputs change or reliability requires it.
-- Keep conversation concise; preserve requested detail, warnings, blockers and validation. No forced caps, model changes, proxies, automatic audits or benchmarks. If optimization adds friction, revert to normal execution.
+- Act directly. Find relevant symbols, callers and tests; read exact evidence and widen when uncertain. Reuse verified requirements and environment facts until affected inputs change. Load applicable specialist instructions once; do not preload unrelated skills or repeat project intake, research or review already completed for the same unchanged task.
+- Keep one integration owner. Delegate genuinely independent work when useful; avoid default server/art/review swarms, duplicate context and agent-to-agent recaps. Preserve necessary specialist and independent review. Diagnose failures before retrying; batch compatible edits and checks, preserving all required evidence and tests.
+- For Blender/game assets, keep generated mesh arrays, encoded blobs and exports in files, not model messages. Use supported file/native transfer or deterministic local serialization; don't read or regenerate payloads for routine revisions. Verify the actual bridge on a representative asset before scaling, then reuse the proven route. Read `game-development.md` for substantial asset or engine work; load deeper instructions only for the relevant problem.
+- Prefer native tooling, targeted exact reads and concise diagnostics with full raw evidence available (`tools.md` when needed). Keep final art, animation, research and tests intact. No forced caps, quota edits, automatic benchmarks or model changes. Revert to normal execution if optimization adds friction. Concise replies; keep necessary details and blockers.
 
-For substantial game, Blender, animation or asset-pipeline work, read `game-development.md` once when relevant: reuse generators and approved art, patch affected dependencies, batch exact mesh checks and preserve visual/engine verification.
-
-For user-requested diagnosis only, `scripts/usage_profile.py` reports numeric composition of an explicitly selected local rollout. Actual allowance: use both official meters.
+For user-requested diagnosis, `scripts/trace_summary.py` reports numeric-only observations from explicitly selected local rollout logs, separately per log. Use official allowance meters for actual consumption.
