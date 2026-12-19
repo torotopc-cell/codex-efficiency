@@ -20,7 +20,51 @@ def encoded_size(value):
     return len(json.dumps(value, ensure_ascii=True, separators=(',', ':')).encode('utf-8'))
 
 
+# Narrow name-based buckets; generic commands can do anything. Never infer
+# per-task cost or emit actual tool names, arguments, or outputs.
+def tool_family(name):
+    if not isinstance(name, str):
+        return 'unknown'
+    n = name.lower().replace('__', '_')
+    if n in DELEGATION_NAMES:
+        return 'delegation'
+    if any(part in n for part in ('screenshot', 'view_image', 'capture_image')):
+        return 'image_named'
+    if 'blender' in n:
+        return 'blender_named'
+    if 'roblox' in n or 'studio' in n or 'luau' in n:
+        return 'studio_named'
+    if 'unreal' in n:
+        return 'unreal_named'
+    if n.endswith(('exec_command', 'shell_command', 'write_stdin')):
+        return 'shell_named'
+    if 'search' in n or 'browse' in n:
+        return 'search_named'
+    return 'other'
+
+
+def structured_image_items(value):
+    # Recognized typed image blocks, not strings or inferred file extensions.
+    count = 0
+    stack = [value]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, dict):
+            if item.get('type') in ('image', 'input_image', 'output_image'):
+                count += 1
+            else:
+                stack.extend(item.values())
+        elif isinstance(item, list):
+            stack.extend(item)
+    return count
+
+
 def summarize(path):
+    families = Counter()
+    family_input_bytes = Counter()
+    family_output_bytes = Counter()
+    family_ids = {}
+    tool_images = 0
     calls = Counter()
     outputs = Counter()
     output_bytes = Counter()
@@ -56,6 +100,8 @@ def summarize(path):
                 if name == 'spawn_agent':
                     agent_spawn_calls += 1
                 calls[category] += 1
+                family = tool_family(name)
+                families[family] += 1
                 # The payload is often generated code or serialized geometry, not
                 # just a short command. Count it locally; never emit contents/hashes.
                 field = next((k for k in ('arguments', 'input', 'action') if k in p), None)
@@ -65,6 +111,7 @@ def summarize(path):
                     value = p[field]
                     size = encoded_size(value)
                     input_bytes[category] += size
+                    family_input_bytes[family] += size
                     input_counts[category] += 1
                     max_input = max(max_input, size)
                     if isinstance(name, str):
@@ -78,6 +125,7 @@ def summarize(path):
                 cid = p.get('call_id')
                 if isinstance(cid, str):
                     call_ids[cid] = category
+                    family_ids[cid] = family
             elif typ in OUTPUT_TYPES:
                 cid = p.get('call_id')
                 category = call_ids.get(cid, 'unmatched') if isinstance(cid, str) else 'unmatched'
@@ -87,6 +135,8 @@ def summarize(path):
                 size = encoded_size(p['output'])
                 outputs[category] += 1
                 output_bytes[category] += size
+                family_output_bytes[family_ids.get(cid, 'unmatched') if isinstance(cid, str) else 'unmatched'] += size
+                tool_images += structured_image_items(p['output'])
                 max_output = max(max_output, size)
             elif typ == 'message':
                 content = p.get('content')
@@ -99,8 +149,10 @@ def summarize(path):
             'identical_named_call_payloads_after_first': repeated_calls,
             'observed_tool_outputs': dict(outputs), 'tool_output_payload_utf8_bytes': dict(output_bytes),
             'largest_tool_output_payload_bytes': max_output, 'outputs_without_payload': unknown_outputs,
+            'name_based_tool_families': dict(families), 'family_input_bytes': dict(family_input_bytes),
+            'family_output_bytes': dict(family_output_bytes), 'structured_tool_image_items': tool_images,
             'message_image_items': image_items, 'malformed_lines': invalid, 'usage': read_usage(path),
-            'note': 'Observed events only; schemas differ. Byte counts include serialized payloads, not token costs. Identical calls can be necessary; they are not automatically waste. Image items are not a complete image count. No per-tool reasoning or quota attribution.'}
+            'note': 'Observed events only; schemas differ. Byte counts include serialized payloads, not token costs. Identical calls can be necessary; they are not automatically waste. Image items are not a complete image count and may overlap. Name-based families are heuristic; generic tools can perform any task. No per-tool reasoning or quota attribution.'}
 
 
 def main():

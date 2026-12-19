@@ -2,7 +2,7 @@
 
 Two skills designed to make your five-hour and weekly Codex limits last longer by reducing unnecessary work, without changing your model, reasoning effort or required quality checks. Especially useful for coding, game development and Blender workflows.
 
-## How it saves usage
+## How it reduces repeated work
 
 - **Coding:** avoids redundant file reads, repeated commands, unnecessary retries and duplicate debugging work.
 - **Context:** reads relevant code and log sections, batches independent operations and preserves useful cached context.
@@ -12,7 +12,18 @@ Two skills designed to make your five-hour and weekly Codex limits last longer b
 - **Agent coordination:** avoids routine multi-agent swarms and duplicate project intake; preserves necessary independent review and specialist skills.
 - **Responses:** Plus removes unnecessary narration and filler while keeping requested explanations, code and deliverables complete.
 
-Optional local Python tools preserve access to exact evidence and do not make AI requests. Neither mode lowers reasoning effort, simplifies final assets or skips necessary testing. Actual allowance savings vary by workload and have not yet been established in controlled tests; informal user tests showed small improvements.
+Optional local Python tools preserve access to exact evidence and do not make AI requests. Neither mode lowers reasoning effort, simplifies final assets or skips necessary testing. Actual allowance savings vary by workload and have not yet been established in controlled tests.
+
+## What’s new in Plus v3.10
+
+| Workflow | How it reduces repeated work |
+| --- | --- |
+| Blender | Save the full mesh audit locally and return only counts and flagged objects. Check for possible duplicate faces without editing geometry. |
+| Roblox Studio | Collect UI measurements in a compatible client test harness and check several layouts together for clipping, hidden controls and unwanted overlap. |
+| Screenshot review | Find identical files or use optional Pillow support to locate exact pixel changes in comparable PNGs. Keep final visual review and playtests. |
+| Coding | Group identical build errors and warnings with counts and line numbers so you can inspect the original log without rerunning the build. |
+
+See the [local tools guide](skills/codex-efficiency-plus/tools.md) and [visual testing guide](skills/codex-efficiency-plus/visual-qa.md).
 
 ## Installation
 
@@ -25,6 +36,6 @@ Optional local Python tools preserve access to exact evidence and do not make AI
 - `$codex-efficiency` — normal replies.
 - `$codex-efficiency-plus` — concise replies, same coding and testing requirements, optional Blender and game development workflows.
 
-The recommended global instructions request Plus on every task; they are not a runtime guarantee. Use one efficiency mode at a time and keep relevant specialist skills. Optional Python 3.10+ helpers are not required for normal use. No automatic scans or benchmarks. Live Blender/Roblox integration has not yet been tested for this release.
+The recommended global instructions request Plus on every task; they are not a runtime guarantee. Use one efficiency mode at a time and keep relevant specialist skills. Optional Python 3.10+ helpers are not required for normal use. No automatic scans or benchmarks. A small Blender 4.3.2 diagnostic smoke test and offline fixtures were run; live Roblox/Unreal integration, model compliance and quota savings remain untested.
 
 For user-requested diagnostics, `skills/codex-efficiency-plus/scripts/trace_summary.py` reports numeric tool input/output sizes, repeated call counts and usage observations from explicitly selected local rollout logs without exposing their messages or paths. It is not a quota calculator. See [tools.md](skills/codex-efficiency-plus/tools.md).
