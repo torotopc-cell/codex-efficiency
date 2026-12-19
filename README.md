@@ -1,5 +1,7 @@
 # Codex Efficiency
 
+[Version history and downloads](CHANGELOG.md) · [GitHub Releases](https://github.com/torotopc-cell/codex-efficiency/releases)
+
 Two skills designed to make your five-hour and weekly Codex limits last longer by reducing unnecessary work, without changing your model, reasoning effort or required quality checks. Especially useful for coding, game development and Blender workflows.
 
 ## How it reduces repeated work
