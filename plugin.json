@@ -1,16 +1,24 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-efficiency",
-  "version": "1.0.0",
-  "description": "Quality-first Codex workflow that reduces unnecessary context, repeated work, and tool output, with optional usage benchmarking.",
-  "author": {"name": "Codex Efficiency"},
-  "extensions": {"com.openai": {"interface": {
-    "displayName": "Codex Efficiency",
-    "shortDescription": "Less waste, same quality",
-    "longDescription": "A lightweight coding skill for targeted context, efficient execution, complete verification, and evidence-based usage optimization. Includes an optional benchmark calculator and research notes. Does not change quotas or model settings.",
-    "developerName": "Codex Efficiency",
-    "category": "Productivity",
-    "capabilities": ["Interactive"],
-    "defaultPrompt": "Use Codex Efficiency to complete my coding task with minimal wasted work and full verification."
-  }}}
+  "version": "2.0.0",
+  "description": "Quality-first Codex workflow with measured five-hour and weekly allowance optimization.",
+  "author": {
+    "name": "Codex Efficiency"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Codex Efficiency",
+        "shortDescription": "Less waste, full checks",
+        "longDescription": "Targeted context, efficient execution and full verification, with optional local allowance measurement and paired quality gates. No model changes, proxies or quota modifications.",
+        "developerName": "Codex Efficiency",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Use Codex Efficiency to complete my coding task with minimal wasted work and full verification."
+      }
+    }
+  }
 }

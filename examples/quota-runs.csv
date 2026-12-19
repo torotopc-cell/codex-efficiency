@@ -1,0 +1,3 @@
+task,repeat,variant,settings_id,seconds,passed,quality,isolated,meter_complete,five_before,five_after,five_reset_before,five_reset_after,week_before,week_after,week_reset_before,week_reset_after
+synthetic-example,1,baseline,same-settings,60,true,100,true,true,10,40,2026-12-15T20:00:00+01:00,2026-12-15T20:00:00+01:00,20,30,2026-12-20T20:00:00+01:00,2026-12-20T20:00:00+01:00
+synthetic-example,1,candidate,same-settings,55,true,100,true,true,40,55,2026-12-15T20:00:00+01:00,2026-12-15T20:00:00+01:00,30,34,2026-12-20T20:00:00+01:00,2026-12-20T20:00:00+01:00

@@ -37,3 +37,15 @@ Purpose: optimize correct completed work per unit of actual usage. Research is s
 | Automated billing or quota modifications | Never | Not a supported optimization |
 
 **Conclusion:** the strongest defensible objective is fewer redundant actions and less irrelevant fresh context, with intact verification and controlled experiments. No universal savings percentage follows from the sources. The skill is intentionally small so the optimization itself does not become a major context cost.
+
+## v2 supplemental evidence (2026-12-15)
+- [Official reset behavior](https://help-lb.openai.com/en/articles/20001498-how-resets-work-in-codex): the two allowance periods can reset independently while drawing on the same usage; do not model them as two independent pools of tokens.
+- [Plus/Pro rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-plus-and-pro-plans): Work and Codex share Plus allowances. Other usage can contaminate a paired test. Credit prices are not a proof of included quota conversion.
+- [Context Has a Price](https://arxiv.org/abs/2611.22238): open-model agent experiments found that removing observations can increase cost when prefix reuse is discounted. Context retrieval can cut commands yet increase end-to-end cost. Different harnesses and pricing; do not generalize to Plus. Default: preserve cache-friendly context and avoid blind pruning.
+- [SWE-Pruner](https://arxiv.org/abs/2601.16746): reports token savings in several benchmarks, but not zero quality loss across Codex workloads. Treat as experimental, not default.
+- [TokenEconomizer](https://github.com/microsoft/TokenEconomizer): recurring repository workflows can reuse facts and intervene in repeated failures. Its adaptive tooling has setup/learning costs and does not establish zero regression. Adopt the lightweight behavioral ideas, not automatic tool removal or model calls.
+- [CodeGrep](https://arxiv.org/abs/2608.05886) and [ContextBench](https://contextbench.github.io/): retrieval quality and downstream correctness are distinct from context volume; precise retrieval with expansion is preferable to a hard file/token cap. No extra retrieval model installed.
+- [Prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics): exact prefixes and compatible settings matter for API cache reuse. Codex subscription accounting cannot be inferred from this alone.
+- [Codex rate-limit implementation](https://github.com/openai/codex/blob/main/codex-rs/codex-api/src/rate_limits.rs) and [account protocol](https://github.com/openai/codex/blob/main/codex-rs/app-server-protocol/src/protocol/v2/account.rs): window metadata and usage counters may be available; these implementation details are version-specific. Prefer the actual Usage UI and never write session logs or billing state.
+
+No live Codex run is measured by this release. Research informs a conservative design, not an observed multiplier. The default has no proxy, model downgrade, global filters, mandatory instrumentation or automatic learning calls. Each optional optimization should be evaluated on full successful work including its own overhead.

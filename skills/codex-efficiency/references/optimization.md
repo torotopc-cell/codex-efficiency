@@ -29,3 +29,11 @@ If the user explicitly requests persistent always-on guidance, propose this shor
 > Minimize wasted work, not quality: locate relevant context before reading, avoid redundant reads/commands, preserve exact failures, use concise updates, and complete all required verification. Use codex-efficiency for expensive workflows when useful.
 
 Do not assume the skill is always injected or available across clients; explicit invocation is most reliable. Confirm installed paths and current docs before any actual config change.
+
+## v2: recurring projects and high-effort sessions
+- Before a large change, leverage existing repo entrypoints, actual test commands and prior verified findings. Record a small reusable project fact only when it will avoid substantial repeated discovery; include the file/command that verifies it and invalidate after relevant changes. Never persist secrets or unverified assumptions. Do not generate a repo-wide inventory by default.
+- Distinguish implementation dependencies from independent tasks. Parallelize only when useful for critical-path latency; avoid running duplicate agents over the same files or loading the same extensive context in several sessions. Preserve necessary independent review.
+- For a repeated failure, compare the actual new error with the previous one; if identical and deterministic, change the hypothesis rather than retrying. Do not impose a retry cap that prevents completion.
+- Prefer native machine-readable output, targeted query, or known test selectors when equivalent. A focused test is an early diagnostic, not a substitute for required integration/regression tests. Do not use stale green checks as proof after relevant edits.
+- For very small tasks, the core skill alone is enough. Never run a measurement helper, create a checkpoint or inspect all references solely because the skill is active.
+- For repetitive art/game workflows (including Luau/Roblox), use source-of-truth assets and existing generators, validate changes against actual engine APIs and in-engine behavior when possible, and never reduce requested visual fidelity or invent assets to save usage.
