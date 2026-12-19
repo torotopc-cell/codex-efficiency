@@ -1,0 +1,6 @@
+interface:
+  display_name: Codex Efficiency
+  short_description: Complete coding tasks with less wasted context and full checks
+  default_prompt: Use $codex-efficiency to complete this task efficiently without reducing quality.
+policy:
+  allow_implicit_invocation: true
