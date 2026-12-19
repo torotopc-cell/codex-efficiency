@@ -2,7 +2,7 @@
   "interface": {
     "displayName": "Codex Efficiency",
     "shortDescription": "Less waste, full checks",
-    "longDescription": "Normal and explicit compact-response modes, targeted context, full verification, and local five-hour and weekly measurement. No quota manipulation or model changes.",
+    "longDescription": "Reduce redundant code reads, model-mediated asset transfer, repetitive Blender diagnostics and game test iterations while preserving model, effort, art quality and required verification. Local usage diagnostics and optional UI checks; no quota manipulation.",
     "developerName": "Codex Efficiency",
     "category": "Productivity",
     "capabilities": [
@@ -11,8 +11,8 @@
     "defaultPrompt": "Use Codex Efficiency to complete my coding task with minimal wasted work and full verification."
   },
   "name": "codex-efficiency",
-  "version": "3.8.0",
-  "description": "Two quality-first Codex workflows with normal or concise replies and optional allowance measurement.",
+  "version": "3.9.0",
+  "description": "Quality-first Codex workflows for coding, Blender and game QA, with local diagnostics and usage measurement.",
   "author": {
     "name": "Codex Efficiency"
   },
