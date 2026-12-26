@@ -42,7 +42,8 @@ def read_ranges(requests, max_bytes=65536):
             raise ValueError('unsupported file type or size; use native reader')
         with path.open('rb') as f:
             opened = os.fstat(f.fileno())
-            if signature(before) != signature(opened):
+            # Windows may expose different ctime values via path and handle APIs.
+            if signature(before)[:4] != signature(opened)[:4]:
                 raise ValueError('file changed before reading; retry with native reader')
             i = 0
             data = bytearray()
@@ -63,7 +64,7 @@ def read_ranges(requests, max_bytes=65536):
                         break
             if i != len(spans):
                 raise ValueError('range extends beyond end of file; nothing returned')
-            if signature(opened) != signature(os.fstat(f.fileno())) or signature(opened) != signature(path.stat()):
+            if signature(opened) != signature(os.fstat(f.fileno())) or signature(before) != signature(path.stat()):
                 raise ValueError('file changed during reading; nothing returned')
     return {'selected_bytes': selected, 'blocks': blocks}
 

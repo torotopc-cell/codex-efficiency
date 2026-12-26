@@ -13,6 +13,27 @@ Use installed absolute script paths. Prefer native tools when equally efficient.
 - `python <path>/visual_evidence.py IMAGE1 IMAGE2 ...`: read-only exact-byte duplicate groups by supplied one-based file index. No image content or path in output; no resizing, deletion, perceptual matching or approval. Keep separate state provenance and full required reviews.
 - `python <path>/layout_audit.py SNAPSHOT1.json ...`: batch explicit settled UI geometry and text-fit checks; reports failing or unknown check indexes; no engine connection, no inference of visual quality. See `visual-qa.md`. Both helpers are opt-in within relevant work and only worthwhile if they replace repetitive model-mediated operations.
 
+## 3.11 changes across runs
+
+With an existing asset manifest and a baseline from a verified build, use these commands from the skill folder. Keep baseline files outside generated outputs and choose fresh destinations.
+
+```text
+python scripts/asset_inputs.py --root PROJECT --manifest jobs.json > before.json
+python scripts/asset_inputs.py --root PROJECT --manifest jobs.json --previous before.json --impact
+```
+
+Save stdout as UTF-8. See the [manifest format](game-development-details.md). Run the second command after an edit. It reports affected job IDs, reasons, removed jobs and counts. A changed producer can affect a consumer whose inputs have yet to be regenerated. Both old and new output-to-input links matter. Use the same project and consistent relative paths. Previous hard link or symlink targets cannot be inferred after aliases change. If mappings changed, review all potentially affected jobs. For full direct file differences omit `--impact`. Exit 2 includes invalid records, ambiguous writers and cycles. Investigate uncertainty and run normal builds and checks. No job is executed or certified by this report.
+
+For Blender object motion, run this in a fresh process with a trusted disposable scene. Evaluating frames can run registered handlers.
+
+```text
+blender -b SCENE.blend --python-exit-code 1 --python scripts/blender_motion.py -- --object Cube --range 1 24 --loop --report-new motion.json
+```
+
+Repeat `--object` as needed. Use an inclusive integer range or `--frames 1 8 24` with strictly increasing frames. The new local report keeps evaluated world matrices, nonfinite frames and exactly still spans across consecutive samples. The optional loop metric is the maximum absolute difference between corresponding endpoint matrix entries. Different units coexist in this matrix. A hold or difference can be intentional. Successful execution means the report was generated. Treat any nonfinite sample as a problem even on exit 0. Inspect the full report, animation and engine playback. This check cannot judge bone motion, deformation, easing or a loop seam by itself.
+
+For overwritten captures, [visual-qa.md](visual-qa.md) covers `visual_evidence.py --previous`.
+
 ## 3.10 batch diagnostics
 - For a completed, trusted UTF-8 build log, run `python scripts/log_groups.py LOG --match "(?i)error|warning|failed"`. Select a pattern appropriate to the tool. Exact matching lines are grouped with counts and first/last positions. Use --limit for more groups. Check omitted groups, surrounding stack traces and the original exit code before drawing conclusions. Keep sensitive logs private. Avoid this for huge numbers of unique matches or small logs.
 - For a large evaluated mesh batch, append `--report-new NEW_PATH.json` to the Blender audit after the Blender argument separator. Choose a fresh private destination. The full JSON stays on disk. Summary flags cover empty surfaces, nonfinite geometry, zero areas and optional exact face candidates. Inspect full per-object data where required, including materials, counts and UV layers. A short summary is insufficient for acceptance.

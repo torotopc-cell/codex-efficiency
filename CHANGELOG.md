@@ -2,6 +2,21 @@
 
 [GitHub Releases](https://github.com/torotopc-cell/codex-efficiency/releases) · Download any version using its source link below.
 
+## v3.11.0 — Desktop Plus default, asset changes and motion checks
+
+Plus is now the default for Codex tasks and follow-ups when you merge the included AGENTS.md. Normal mode remains available by explicit request. Updated guidance covers long-running jobs, focused revisions, writing, research, Unity, Unreal, Java mods and video.
+
+- Trace changed asset jobs and their downstream consumers with `asset_inputs.py --impact`.
+- Compare capture contents across runs, including files overwritten at the same path.
+- Inspect evaluated Blender object motion, exact holds and endpoint differences in one pass. Keep the full report locally.
+- Avoid false file-change errors from Windows path and handle timestamps.
+
+On Windows, all 120 Python tests passed on Python 3.12 and 3.15. The Lua mock and a headless Blender 5.3.1 animation smoke test passed. The two-object, 24-frame Blender fixture produced a 241-byte summary for a 7,727-byte report. This measures diagnostic JSON size only. Live Roblox and Unreal integration, universal invocation and allowance savings remain unverified.
+
+For a standalone installation, extract the Plus ZIP and follow INSTALL.txt. Preserve your existing global instructions and start a fresh Codex session.
+
+[Standalone Plus ZIP](https://github.com/torotopc-cell/codex-efficiency/releases/download/v3.11.0/codex-efficiency-plus-v3.11.0.zip) · [Source ZIP](https://github.com/torotopc-cell/codex-efficiency/archive/refs/tags/v3.11.0.zip) · [Browse files](https://github.com/torotopc-cell/codex-efficiency/tree/v3.11.0)
+
 ## v3.10.0 — Smaller Blender reports and precise visual comparisons
 
 Blender can save full audit details locally and return only counts and flagged objects. A 29-cube test reduced the JSON shown from 6,988 bytes to 155. This measures report size only.

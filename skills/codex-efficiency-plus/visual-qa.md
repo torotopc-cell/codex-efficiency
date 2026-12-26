@@ -1,4 +1,15 @@
-# Visual and integration QA: v3.9
+# Visual and integration QA
+
+## Compare captures across revisions
+
+When a render overwrites a familiar path, file names and timestamps alone are unreliable. For large batches, use stable relative capture names such as `phone/menu.png` tied to the same state, camera and viewport. Preserve originals by revision. Prefer an existing harness list of expected files, one relative name per line. Record the first batch before regenerating anything.
+
+```text
+python scripts/visual_evidence.py --root revision1 --list shots.txt --report-new first.json
+python scripts/visual_evidence.py --root revision2 --list shots.txt --previous first.json --report-new second.json
+```
+
+Or supply relative paths directly instead of `--list shots.txt`. Reports contain selected names and SHA-256 digests. Keep them private and local. No directory scan. The comparison prints changed, added and omitted names plus unchanged counts. Exit 1 flags omitted names, 2 signals an error such as a missing requested file, invalid baseline or occupied destination. A change alone is informational. Investigate omitted or missing states. Verify that every expected capture was freshly produced. A byte match cannot rule out a stale capture, prove behavior or replace independent and final review.
 
 Preserve the complete acceptance matrix (devices, control modes, fresh save, reload, respawn, progression, camera, animation, visual polish). Reduce model-mediated setup and repeated checks, not coverage. Do not build a test framework for a one-off check.
 
